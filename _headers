@@ -8,3 +8,13 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
   X-Permitted-Cross-Domain-Policies: none
+
+# Bookingskjemaet (admin.html) skal ikke i søkemotorer og ikke mellomlagres
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/admin.js
+  X-Robots-Tag: noindex, nofollow

@@ -1,6 +1,6 @@
 // ——— KOMMENDE DATOER ————————————————————————————————
-// Datoer som har passert fjernes automatisk fra #datoer. Skriv hver dato
-// med år-måned-dag i data-dato, og slik den skal vises mellom taggene:
+// Datoer som har passert fjernes automatisk fra #datoer. Kortene lages av
+// bygg.mjs ut fra bookinger.json, med år-måned-dag i data-dato:
 //   <span data-dato="2026-10-09">9. okt</span>
 // Datoen vises ut selve dagen og forsvinner dagen etter. Et sted uten
 // flere datoer skjules helt, og er alle borte vises #datotom i stedet.

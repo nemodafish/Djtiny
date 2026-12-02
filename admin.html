@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="no"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookinger — DJ Tiny</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0410">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/fonter/fonter.css">
+<style>
+/* Skjemaet der DJ Tiny selv legger inn og fjerner bookinger. Laget for mobil og store fingre. */
+:root{--bg:#0A0410;--flate:#160B22;--pink:#FF2E9A;--violet:#8A2BE2;--ice:#5EE9FF;--text:#F3E9FF;--mute:#B9A5D4;--line:rgba(243,233,255,.22);--ok:#7CFFB2;--feil:#FF8A8A}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-color:rgba(158,134,188,.35) var(--bg)}
+body{margin:0;background:radial-gradient(circle at 50% 0,rgba(138,43,226,.22),transparent 60%),var(--bg);background-repeat:no-repeat;color:var(--text);font:400 19px/1.5 "Outfit",sans-serif;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:640px;margin:0 auto;padding-inline:20px}
+.n{font-family:"Monoton",sans-serif;font-size:20px;color:#fff;text-decoration:none;text-shadow:0 0 10px var(--pink)}
+main{max-width:640px;margin:0 auto;padding:28px 20px 80px}
+h1{font:800 32px/1.15 "Outfit",sans-serif;text-transform:uppercase;margin:0 0 6px}
+h2{font:800 24px/1.2 "Outfit",sans-serif;text-transform:uppercase;margin:56px 0 4px}
+p{margin:0}
+.hjelp{color:var(--mute);margin-bottom:22px}
+form{display:grid;gap:26px}
+label.felt,legend{display:block;font-weight:700;font-size:20px;margin-bottom:10px;padding:0}
+legend small,label.felt small{font-weight:400;color:var(--mute);font-size:17px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=password],input[type=date]{width:100%;min-height:60px;padding:12px 16px;font:500 20px "Outfit",sans-serif;color:var(--text);background:var(--flate);border:2px solid var(--line);border-radius:14px;color-scheme:dark}
+input:focus{border-color:var(--ice);outline:none}
+::placeholder{color:#8C78A8}
+.valg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.valg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;padding:10px 12px;text-align:center;font-weight:600;background:var(--flate);border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.valg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.valg label:has(input:checked){border-color:var(--pink);background:rgba(255,46,154,.18);color:#fff;box-shadow:0 0 18px rgba(255,46,154,.35)}
+.valg label:has(input:focus-visible){outline:3px solid var(--ice);outline-offset:3px}
+.btn{width:100%;min-height:64px;font:700 20px "Outfit",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--violet));box-shadow:0 0 24px rgba(255,46,154,.5);cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.liten{background:none;border:1px solid var(--line);color:var(--ice);font:600 16px "Outfit",sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer}
+.visning{border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+.visning .over{color:var(--mute);font-size:16px;margin-bottom:8px}
+.visning .stag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-weight:600}
+.visning .sted{font:800 22px/1.2 "Outfit",sans-serif;text-transform:uppercase;margin:4px 0 8px;overflow-wrap:anywhere}
+.visning .dag{font-weight:600}
+.melding{border-radius:14px;padding:14px 18px;font-weight:600;border:2px solid}
+.melding.ok{color:var(--ok);border-color:var(--ok);background:rgba(124,255,178,.08)}
+.melding.feil{color:var(--feil);border-color:var(--feil);background:rgba(255,138,138,.08)}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+li{display:flex;align-items:center;gap:14px;background:var(--flate);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+li .tekst{flex:1;min-width:0;overflow-wrap:anywhere}
+li .dag{display:block;font-weight:700}
+li .hva{display:block;color:var(--mute);font-size:16px}
+li button{flex:none;min-height:48px;padding:8px 18px;font:600 17px "Outfit",sans-serif;color:var(--feil);background:none;border:2px solid var(--feil);border-radius:999px;cursor:pointer}
+li button:disabled{opacity:.5}
+@media(prefers-reduced-motion:no-preference){.btn,.valg label{transition:box-shadow .2s,border-color .2s,background .2s}}
+</style>
+</head><body>
+
+<header><div class="nav"><a class="n" href="/">DJ TINY</a><button class="liten" id="loggut" type="button" hidden>Logg ut</button></div></header>
+
+<main>
+  <p id="laster" class="hjelp">Henter bookinger …</p>
+
+  <section id="inn" hidden>
+    <h1>Bookinger</h1>
+    <p class="hjelp">Skriv passordet for å legge inn eller fjerne bookinger.</p>
+    <form id="innform">
+      <div>
+        <label class="felt" for="passord">Passord</label>
+        <input id="passord" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="melding feil" id="innfeil" role="alert" hidden></p>
+      <button class="btn" id="innknapp">Logg inn</button>
+    </form>
+  </section>
+
+  <section id="skjema" hidden>
+    <h1>Ny booking</h1>
+    <p class="hjelp">Fyll ut og trykk på knappen nederst. Bookingen kommer på djtiny.no etter et par minutter.</p>
+    <form id="ny" novalidate>
+      <fieldset>
+        <legend>1. Hva skal du gjøre?</legend>
+        <div class="valg">
+          <label><input type="radio" name="hva" value="DJ" checked>DJ</label>
+          <label><input type="radio" name="hva" value="Musikkbingo">Musikkbingo</label>
+          <label><input type="radio" name="hva" value="">Annet</label>
+        </div>
+      </fieldset>
+      <div id="annetfelt" hidden>
+        <label class="felt" for="annet">Skriv hva det er</label>
+        <input id="annet" type="text" maxlength="40" autocomplete="off">
+      </div>
+      <fieldset>
+        <legend>2. Anledning <small>(kan stå på Ingen)</small></legend>
+        <div class="valg">
+          <label><input type="radio" name="anledning" value="" checked>Ingen</label>
+          <label><input type="radio" name="anledning" value="Julebord">Julebord</label>
+          <label><input type="radio" name="anledning" value="Kick-off">Kick-off</label>
+          <label><input type="radio" name="anledning" value="Firmafest">Firmafest</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="felt" for="sted">3. Hvor?</label>
+        <input id="sted" type="text" list="steder" maxlength="80" autocomplete="off" placeholder="F.eks. Scandic Lillestrøm">
+        <datalist id="steder"></datalist>
+      </div>
+      <div>
+        <label class="felt" for="dato">4. Hvilken dato?</label>
+        <input id="dato" type="date">
+      </div>
+      <div class="visning" id="visning" aria-live="polite" hidden>
+        <p class="over">Slik blir det på nettsiden:</p>
+        <p class="stag" id="vistype"></p>
+        <p class="sted" id="vissted"></p>
+        <p class="dag" id="visdato"></p>
+      </div>
+      <p class="melding" id="melding" role="status" hidden></p>
+      <button class="btn" id="lagre">Legg til booking</button>
+    </form>
+
+    <h2>Dette ligger på nettsiden</h2>
+    <p class="hjelp">Datoer som har vært, forsvinner av seg selv.</p>
+    <p class="melding" id="listemelding" role="status" hidden></p>
+    <ul id="liste"></ul>
+    <p id="tom" class="hjelp" hidden>Ingen bookinger ligger ute nå.</p>
+  </section>
+</main>
+
+<script src="/admin.js" defer></script>
+<div id="nl-badge-frame" hidden></div>
+</body></html>

@@ -3,3 +3,9 @@
 [build]
   command = "node bygg.mjs"
   publish = "dist"
+
+# Skjemaet på /admin lagrer bookinger gjennom funksjonen i netlify/functions/.
+# Den trenger BOOKING_PASSORD og BOOKING_GITHUB_TOKEN under Environment variables hos Netlify.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

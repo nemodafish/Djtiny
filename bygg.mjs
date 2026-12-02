@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { kortHtml } from './lib/bookinger.mjs';
 
 const ROT = path.dirname(fileURLToPath(import.meta.url));
 const UT = path.join(ROT, 'dist');
@@ -88,10 +89,31 @@ for (const maa of ['index.html', '_headers', '_redirects']) {
     if (!ut.has(maa)) { console.error(`Byggefeil: ${maa} mangler. Ingenting er publisert.`); process.exit(1); }
 }
 
+// Bookingene står i bookinger.json (kunden legger dem inn med skjemaet på /admin).
+// Kortene settes inn der sidene har merket <!-- BOOKINGER --> (alle bookinger) eller
+// <!-- BOOKINGER musikkbingo --> (bare musikkbingo). Er fila feil, stopper bygget her,
+// og den forrige utgaven av nettsiden blir liggende ute.
+const MERKE = /^([ \t]*)<!-- BOOKINGER( musikkbingo)? -->/m;
+const medBookinger = new Map();
+try {
+    const bookinger = JSON.parse(fs.readFileSync(path.join(ROT, 'bookinger.json'), 'utf8'));
+    for (const rel of [...ut].filter((f) => f.endsWith('.html'))) {
+        const tekst = fs.readFileSync(path.join(ROT, rel), 'utf8');
+        const m = tekst.match(MERKE);
+        if (!m) continue;
+        const nl = tekst.includes('\r\n') ? '\r\n' : '\n';
+        medBookinger.set(rel, tekst.replace(MERKE, () => m[1] + kortHtml(bookinger, { bareMusikkbingo: !!m[2], innrykk: m[1], nl })));
+    }
+} catch (feil) {
+    console.error(`Byggefeil i bookinger.json: ${feil.message} Ingenting er publisert.`); process.exit(1);
+}
+if (!medBookinger.has('index.html')) { console.error('Byggefeil: index.html mangler merket <!-- BOOKINGER -->. Ingenting er publisert.'); process.exit(1); }
+
 fs.rmSync(UT, { recursive: true, force: true });
 for (const rel of ut) {
     fs.mkdirSync(path.dirname(path.join(UT, rel)), { recursive: true });
-    fs.copyFileSync(path.join(ROT, rel), path.join(UT, rel));
+    if (medBookinger.has(rel)) fs.writeFileSync(path.join(UT, rel), medBookinger.get(rel));
+    else fs.copyFileSync(path.join(ROT, rel), path.join(UT, rel));
 }
 const igjen = filer.filter((f) => !ut.has(f));
 console.log(`Publiseres: ${ut.size} filer i dist/`);
