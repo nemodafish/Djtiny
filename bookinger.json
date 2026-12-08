@@ -1,8 +1,7 @@
 [
-  { "type": "Julebord · DJ", "sted": "Statens vegvesen, Lillehammer", "datoer": ["2026-12-04"] },
   { "type": "Musikkbingo", "sted": "Cedra Norge", "datoer": ["2026-12-09"] },
   { "type": "Musikkbingo", "sted": "Sommerro hotell, Oslo", "datoer": ["2026-12-11"] },
-  { "type": "DJ", "sted": "Fahlstrøm", "datoer": ["2026-12-12", "2026-12-19", "2027-01-15"] },
+  { "type": "DJ", "sted": "Fahlstrøm", "datoer": ["2026-12-12", "2026-12-19"] },
   { "type": "Musikkbingo", "sted": "Retro Bar & Scene", "datoer": ["2026-12-12"] },
   { "type": "Julebord · DJ", "sted": "Scandic Lillestrøm", "datoer": ["2026-12-13"] },
   { "type": "Musikkbingo", "sted": "Hjørnet Restaurant, Triaden", "datoer": ["2026-12-18"] },
