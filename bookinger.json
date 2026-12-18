@@ -3,5 +3,6 @@
   { "type": "DJ", "sted": "Fahlstrøm", "datoer": ["2026-12-19"] },
   { "type": "Musikkbingo", "sted": "Fahlstrøm Gjøvik", "datoer": ["2026-12-19"] },
   { "type": "Kick-off · Musikkbingo", "sted": "TOMRA Systems", "datoer": ["2027-01-19"] },
-  { "type": "Kick-off", "sted": "Lantmännen Unibake Norway", "datoer": ["2027-01-22"] }
+  { "type": "Kick-off", "sted": "Lantmännen Unibake Norway", "datoer": ["2027-01-22"] },
+  { "type": "Musikkbingo", "sted": "Hurtigruta Carglass kick off", "datoer": ["2027-02-06"] }
 ]
